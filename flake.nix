@@ -80,6 +80,20 @@
             ${showboat}/bin/showboat --help > $out
             grep -q "showboat - Create executable demo documents" $out
           '';
+
+          smoke = pkgs.runCommand "showboat-smoke-check" { } ''
+            export HOME=$TMPDIR/home
+            mkdir -p "$HOME"
+
+            ${showboat}/bin/showboat init demo.md "Smoke test"
+            ${showboat}/bin/showboat note demo.md "Testing the packaged showboat binary"
+            ${showboat}/bin/showboat exec demo.md bash "echo ok"
+            ${showboat}/bin/showboat verify demo.md
+
+            grep -q "Testing the packaged showboat binary" demo.md
+            grep -q "ok" demo.md
+            cp demo.md $out
+          '';
         }
       );
 

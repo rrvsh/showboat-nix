@@ -45,6 +45,7 @@ nix flake check --print-build-logs
 - `apps.<system>.showboat`
 - `apps.<system>.default`
 - `checks.<system>.help`
+- `checks.<system>.smoke`
 - `devShells.<system>.default`
 
 ## Upstream references
@@ -55,4 +56,7 @@ nix flake check --print-build-logs
 
 ## Packaging notes
 
-The package uses `buildGoModule` against upstream tag `v0.6.1` and verifies the built binary with a basic check that runs `showboat --help` and greps for the expected help heading.
+The package uses `buildGoModule` against upstream tag `v0.6.1` and verifies the built binary with:
+
+- a basic help check that runs `showboat --help` and greps for the expected heading
+- a smoke check that creates a demo document, appends a note, executes a command, and runs `showboat verify`
